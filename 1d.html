@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MITS College Website</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+}
+
+/* Navigation Bar */
+nav{
+    background:#002147;
+    color:white;
+    padding:15px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    padding:8px 15px;
+    border-radius:5px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    background:#ffcc00;
+    color:#002147;
+}
+
+/* Sections */
+.section{
+    display:none;
+    padding:50px;
+    min-height:85vh;
+}
+
+.active{
+    display:block;
+}
+
+h1{
+    color:#002147;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:18px;
+    line-height:1.8;
+}
+
+/* Home */
+.home{
+    text-align:center;
+    padding-top:100px;
+}
+
+.home h1{
+    font-size:50px;
+}
+
+.home p{
+    width:70%;
+    margin:auto;
+    margin-top:20px;
+}
+
+/* Department Cards */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin-top:30px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h3{
+    color:#002147;
+    margin-bottom:10px;
+}
+
+/* Contact */
+.contact-box{
+    background:white;
+    padding:30px;
+    max-width:600px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+footer{
+    background:#002147;
+    color:white;
+    text-align:center;
+    padding:15px;
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">MITS</div>
+    <ul>
+        <li><a href="#" onclick="showTab('home')">Home</a></li>
+        <li><a href="#" onclick="showTab('about')">About</a></li>
+        <li><a href="#" onclick="showTab('departments')">Departments</a></li>
+        <li><a href="#" onclick="showTab('contact')">Contact Us</a></li>
+    </ul>
+</nav>
+
+<!-- Home Section -->
+<section id="home" class="section active">
+    <div class="home">
+        <h1>Welcome to MITS</h1>
+        <p>
+            Madanapalle Institute of Technology & Science (MITS) is one of the leading
+            engineering institutions in Andhra Pradesh, committed to academic excellence,
+            innovation, and research.
+        </p>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="section">
+    <h1>About MITS</h1>
+    <p>
+        Madanapalle Institute of Technology & Science was established in 1998 and has
+        become a premier institution offering quality education in Engineering,
+        Technology, Management, and Research.
+    </p>
+
+    <br>
+
+    <p>
+        The college is known for its excellent infrastructure, experienced faculty,
+        industry collaborations, and strong placement record.
+    </p>
+</section>
+
+<!-- Departments Section -->
+<section id="departments" class="section">
+    <h1>Departments</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Computer Science & Engineering</h3>
+            <p>Artificial Intelligence, Data Science, Cyber Security, Software Development.</p>
+        </div>
+
+        <div class="card">
+            <h3>Electronics & Communication</h3>
+            <p>Communication Systems, Embedded Systems, VLSI Design.</p>
+        </div>
+
+        <div class="card">
+            <h3>Electrical Engineering</h3>
+            <p>Power Systems, Renewable Energy, Automation Technologies.</p>
+        </div>
+
+        <div class="card">
+            <h3>Mechanical Engineering</h3>
+            <p>Manufacturing, Robotics, Thermal Engineering, CAD/CAM.</p>
+        </div>
+
+        <div class="card">
+            <h3>Civil Engineering</h3>
+            <p>Structural Design, Construction Management, Transportation Engineering.</p>
+        </div>
+
+        <div class="card">
+            <h3>MBA & MCA</h3>
+            <p>Management Studies and Computer Applications Programs.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="section">
+    <h1>Contact Us</h1>
+
+    <div class="contact-box">
+        <p><strong>Address:</strong><br>
+        MITS, Madanapalle-Kadiri Road,<br>
+        Madanapalle, Andhra Pradesh - 517325</p>
+
+        <br>
+
+        <p><strong>Phone:</strong> +91-8571-280255</p>
+
+        <br>
+
+        <p><strong>Email:</strong> admissions@mits.ac.in</p>
+
+        <br>
+
+        <p><strong>Website:</strong> www.mits.ac.in</p>
+    </div>
+</section>
+
+<footer>
+    © 2026 MITS - Madanapalle Institute of Technology & Science
+</footer>
+
+<script>
+function showTab(tabId)
+{
+    let sections = document.querySelectorAll('.section');
+
+    sections.forEach(section => {
+        section.classList.remove('active');
+    });
+
+    document.getElementById(tabId).classList.add('active');
+}
+</script>
+
+</body>
+</html>
